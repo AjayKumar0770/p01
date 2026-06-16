@@ -4,10 +4,9 @@ A high-performance, real-time stock screener application built with Next.js, Rea
 
 ## 🌐 Project Links & Live Deployments
 
-*   **GitHub Repository**: [https://github.com/ZethetaIntern/p1](https://github.com/ZethetaIntern/p1)
+*   **GitHub Repository**: [https://github.com/ZethetaIntern/p01](https://github.com/ZethetaIntern/p01)
 *   **Vercel Client App (Live)**: [https://p1client.vercel.app/](https://p1client.vercel.app/)
 *   **Render Server API (Live)**: [https://p1server.onrender.com](https://p1server.onrender.com)
-*   **Interactive Demo Video**: [Google Drive Video Walkthrough](https://drive.google.com/file/d/1_9zC8G4cK8N-L6B_v3eYQ5gK7N1uL6p/view?usp=sharing)
 
 ![Dashboard Preview](./docs/screenshots/dashboard.png)
 
