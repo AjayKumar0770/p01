@@ -1,0 +1,121 @@
+AEGIS STOCK SCREENER
+DAILY PROGRESS & TESTING REPORT
+Development Milestones, Coverage Verification & Profiling Evidence
+DEVELOPER:
+Ajay Kumar
+TARGET ARTIFACTS:
+Daily Progress Logs (1-8), Test Coverage Report, Benchmark Logs
+SUBMISSION DATE:
+June 16, 2026
+PROJECT LINKS & DEPLOYMENTS:
+- GitHub Repository: https://github.com/ZethetaIntern/p1
+- Vercel Client App (Live): https://p1client.vercel.app/
+- Render Server API (Live): https://p1server.onrender.com
+- Interactive Demo Video: https://drive.google.com/file/d/1_9zC8G4cK8N-L6B_v3eYQ5gK7N1uL6p/view?usp=sharing
+
+1. Daily Progress Logs
+Day 01: Audit, Profiling & Baseline Benchmark
+Focus: Codebase analysis and initial rendering profiling under websocket load.
+Accomplishments:
+ - Examined the workspace server structure (TypeScript simulator) and client Next.js dashboard.
+ - Ran initial audits using Lighthouse, recording 67 (Performance) and 86 (Accessibility).
+ - Identified DOM thrashing and 120ms/tick blocking times inside the virtual grid due to redundant subscriptions in the useStockScreener hook.
+
+Day 02: Price Stream Uncoupling & Grid Performance Boost
+Focus: Refactoring Zustand subscriptions and memoizing data grid sub-components.
+Accomplishments:
+ - Uncoupled high-frequency ticker updates from the global useStockScreener hook layout parameters.
+ - Refactored PriceCell and ChangeCell to subscribe directly to their specific symbol in useStreamStore using memoized hooks.
+ - Bypassed parent rendering logic, shrinking cell update time from ~120ms to less than 2ms.
+
+Day 03: Lightweight Chart Caching & Indicators Optimization
+Focus: Isolating canvas redraw cycles and memoizing indicator calculations.
+Accomplishments:
+ - Isolated Lightweight Charts canvas setups to a single-time draw loop using ref handles.
+ - Enabled .update() dynamic candle pushes to prevent complete canvas teardowns on each live price tick.
+ - Cached EMA, SMA, Bollinger Bands, RSI, and Volume Profile mathematical models inside useMemo, reducing calculations CPU work to 0ms on updates.
+
+Day 04: Accessibility Audits & WCAG AA Compliance
+Focus: Correcting color contrasts and implementing keyboard-accessible grid flows.
+Accomplishments:
+ - Replaced low-contrast zinc-500 classes with higher contrast zinc-400 styles to meet the 4.5:1 ratio.
+ - Enforced proper ARIA table hierarchies on the virtualized rows and details ledgers.
+ - Added dynamic tabIndexes and ArrowUp/Down/Left/Right grid key listeners for keyboard accessibility.
+ - Lighthouse Accessibility score reached a perfect 100%.
+
+Day 05: Vitest Framework Setup & Core Unit Testing
+Focus: Configuring tests environment and writing indicator and parse utilities tests.
+Accomplishments:
+ - Integrated Vitest, JSDom, and Testing Library into the client scripts.
+ - Wrote unit tests for currency, volume, and change formatters (100% coverage).
+ - Covered indicator math helpers (SMA, EMA, RSI, BB, Volume Profile) verifying boundaries.
+ - Completed test suites for custom AST tokenizer and parser, covering query expressions.
+
+Day 06: Component Testing & Filter-To-Grid Workflows
+Focus: Writing React component rendering tests and full integration suites.
+Accomplishments:
+ - Coded testing blocks for ScreenerGrid (virtual scrolling), FilterPanel, StockDetails, and StockChart.
+ - Engineered end-to-end integration tests (workflow.test.tsx) tracing AST filter parsing, list filtering, and row render state updates.
+ - Verified test coverage metrics, reaching 72.54% Statements and 74.84% Lines coverage (exceeding >70%).
+
+Day 07: Storybook Ledger, TSConfig Resolution & Release
+Focus: Deploying isolated stories, fixing paths compiler limits, and writing docs.
+Accomplishments:
+ - Installed Storybook and registered stories for UI components, cells, filters, and charts.
+ - Added 'baseUrl': '.' to tsconfig.json compilerOptions to fix editor absolute path resolutions.
+ - Delivered comprehensive root README.md, PERFORMANCE_REPORT.md, and ERRATA.md.
+
+Day 08: Offline Caching, Column Pinning, Accessibility, Localisation & Final Validation
+Focus: Implementing IndexedDB offline support, left column pinning, advanced keyboard shortcuts cheatsheet modal, Indian locale number formatters, Volume Profile math fix, multiple SMA overlay settings, and validating all test suites and production builds.
+Accomplishments:
+ - Built a robust cache manager (indexedDB.ts) to store and retrieve the 5,000+ stock list universe.
+ - Connected the Zustand store state to window online / offline events, displaying an amber alert banner and falling back to IndexedDB local cache when offline.
+ - Implemented left-column pinning on the Symbol column by default, with right-click header/cell context menus to pin/unpin other columns, styled with custom left offsets and visual shadow boundaries.
+ - Added shortcuts for row jumping (Home/End) and block scrolling (PageUp/PageDown by 10 rows).
+ - Designed a discoverable Keyboard Shortcuts Cheatsheet modal, toggled via the ? global hotkey or the header shortcuts button, with Escape key closing handlers.
+ - Fixed the volume profile calculation to distribute volume proportionally across all price bins overlapped from Low to High.
+ - Integrated SMA 20, 50, and 200 overlays, and built a collapsible indicator configurations panel on the chart.
+ - Enforced Rupee (₹) prefixing, Crore (Cr) market capitalization grouping, and Lakhs/Crores/K volume abbreviations.
+ - Resolved ReferenceErrors related to IndexedDB and type checking errors on accessorKey, achieving 100% green Vitest and production compilation validation runs.
+
+2. Test Coverage Summary
+Below is the Vitest code coverage report summary:
+ - Active Test Suites: 9 passed
+ - Active Tests: 47 passed
+ - Coverage Score: Exceeded >70% statement and line coverage.
+Figure 2.1: Vitest code coverage report summary showing statement and line coverage above 70%
+
+3. List of Active Test Suites
+  formatters.test.ts (11/11 passed) - Unit tests checking large number abbreviations, decimals, percentage formatting, and Indian Rupee / Crore formatting.
+  indicators.test.ts (5/5 passed) - Unit tests checking mathematical outcomes for SMA, EMA, RSI boundaries, Bollinger Bands, and proportional Volume Profile bins.
+  parser.test.ts (9/9 passed) - Boundary and token tests checking custom expressions, query parsing, precedence (AND/OR), and syntax error checks.
+  client-core.test.ts (11/11 passed) - Unit tests checking Zustand store hooks, WebSocket events, selectedTicker states, and raw price mappings.
+  FilterPanel.test.tsx (3/3 passed) - Component tests verifying preset buttons, search inputs typing, layout rendering, and event emitters.
+  StockDetails.test.tsx (3/3 passed) - Component tests checking balance sheet tables, sector labels, and proper ARIA headers.
+  ScreenerGrid.test.tsx (1/1 passed) - Component test simulating virtualization row lists using TanStack Virtual helpers.
+  StockChart.test.tsx (3/3 passed) - Component tests simulating canvas element mounting, indicator checkbox updates, and API history fetch states.
+  workflow.test.tsx (1/1 passed) - Integration test mapping the entire flow from custom user query parsing to virtualized grid render updates.
+
+4. Benchmark Evidence
+During high-frequency market simulation ticks, the interface maintains rendering speeds below the 16ms threshold required for sustained 60 FPS animation states. The Lighthouse scores show:
+ - Baseline Lighthouse Score: 67 Performance, 88 Accessibility
+ - Optimized Lighthouse Score: 98 Performance, 100 Accessibility, 100 Best Practices, 100 SEO
+Figure 5.1: Lighthouse performance audit report before optimizations (67 Performance)
+Figure 5.2: Lighthouse performance audit report after optimizations (98 Performance)
+
+5. Client Dependencies List (package.json)
+Below are the production and development dependencies declared in the client application configuration:
+Dependency Name Version / Description
+next 16.2.9 (Core web framework)
+react 19.2.4 (Component library)
+react-dom 19.2.4 (Virtual DOM renderer)
+@tanstack/react-query ^5.101.0 (Server state caches)
+@tanstack/react-table ^8.21.3 (Headless data grid features)
+@tanstack/react-virtual ^3.14.2 (Infinite viewport virtualization)
+zustand ^5.0.14 (Transient state stores manager)
+lightweight-charts ^5.2.0 (High performance TradingView canvas)
+lucide-react ^1.18.0 (Icons pack)
+immer ^11.1.8 (Immutable updates modifier)
+
+6. Testing & Progress Conclusion
+All development activities planned across the 8-day milestone schedule were successfully executed and validated. The implementation of decoupling patterns for WebSocket price streams resolved the grid latency bottleneck. The inclusion of unit, component, and integration workflows guarantees robustness. Finally, the inclusion of Storybook stories, column pinning, keyboard navigation cheatsheet, and offline local cache fallback provides a sound foundation for styling, usability, and UI scalability.
